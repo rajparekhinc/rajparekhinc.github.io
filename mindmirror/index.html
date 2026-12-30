@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mindmirror: agentic notes for Mac</title>
+<meta name="description" content="Agentic notes for Mac. Supercharge your notes with your favourite agentic tool.">
+<meta property="og:title" content="mindmirror">
+<meta property="og:description" content="Agentic notes for Mac. Supercharge your notes with your favourite agentic tool.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rajparekhinc.com/mindmirror/">
+<meta property="og:image" content="https://rajparekhinc.com/mindmirror/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="end" role="img" aria-label="mindmirror"><span aria-hidden="true">mindmirror</span></div>
+</header>
+<div class="echo first" aria-hidden="true"><span>mindmirror</span></div>
+
+<main>
+<section class="hero">
+  <h1 aria-label="Elevate your typing with agents."><span id="line">Elevate your typing with agents.</span><i class="caret" aria-hidden="true"></i></h1>
+  <p class="lead"><strong>Agentic notes for Mac.</strong><br>Supercharge your notes with your favourite agentic tool.</p>
+  <p class="btn soon">Mac download coming soon</p>
+  <p class="needs">Apple silicon, macOS 13 or later</p>
+
+  <div class="window" id="window">
+    <video id="demo" muted loop playsinline preload="auto" disablepictureinpicture aria-label="mindmirror, recorded: a note called Stargazing weekend. The question “Which weekend in January has no moon?” is typed on a line, and an answer appears under it with a drawing of the moon on every night of the month."></video>
+    <b class="lights" aria-hidden="true"><i></i><i></i><i></i></b>
+  </div>
+</section>
+
+<div class="water"><canvas id="water" aria-hidden="true"></canvas></div>
+
+<div class="night">
+<section class="say">
+  <h2>There’s no chat box.</h2>
+  <p>You write in the note. <kbd>⌘</kbd> <kbd>return</kbd> sends the line you’re on to your agent, and the answer lands under it. Keep it or bin it, then carry on typing.</p>
+</section>
+
+<section class="things">
+  <h2>Type “tea timer” and you get a tea timer.</h2>
+  <p>Agents can draw, animate and take clicks inside a note. These three cards are running on this page, so have a go.</p>
+
+  <div class="ask">
+    <p class="line">What pace gets me a two hour half marathon?</p>
+    <div class="card" data-card="pace" data-h="300" tabindex="0" role="application" aria-label="Half marathon pace. Drag, or use the left and right arrow keys, to change the finish time."></div>
+  </div>
+  <div class="ask">
+    <p class="line">Time my tea. Four minutes.</p>
+    <div class="card" data-card="tea" data-h="300" tabindex="0" role="application" aria-label="Tea timer, four minutes. Click or press return to start and pause."></div>
+  </div>
+  <div class="ask">
+    <p class="line">Make me a small game for the train.</p>
+    <div class="card" data-card="game" data-h="0" tabindex="0" role="application" aria-label="A brick breaking game. Move the pointer, or use the left and right arrow keys, to move the paddle."></div>
+  </div>
+</section>
+
+<section class="slash">
+  <h2>Type / and pick one.</h2>
+  <p>There are 44 commands, and <span class="cmd">/custom</span> makes your own.</p>
+  <div class="stage" id="stage">
+    <p class="typed"><span id="typed"></span><b id="slash"></b><i class="caret" aria-hidden="true"></i></p>
+    <div class="under">
+      <div class="menu" id="menu" aria-hidden="true"></div>
+      <div class="made" id="made"></div>
+    </div>
+  </div>
+  <div class="picks" id="picks"></div>
+</section>
+
+<section class="agents">
+  <h2>Bring the agent you already use.</h2>
+  <div class="belt" id="belt">
+    <ul>
+      <li><img src="logo-claude.svg" width="48" height="48" alt="">Claude Code</li>
+      <li><img src="logo-codex.svg" width="48" height="48" alt="">Codex</li>
+      <li><img src="logo-agy.svg" width="48" height="48" alt="">Agy</li>
+      <li><img src="logo-grok.svg" width="48" height="48" alt="">Grok Build</li>
+      <li><img src="logo-gemini.svg" width="48" height="48" alt="">Gemini CLI</li>
+      <li><img src="logo-copilot.svg" width="48" height="48" alt="">GitHub Copilot</li>
+      <li><img src="logo-opencode.svg" width="48" height="48" alt="">OpenCode</li>
+      <li><img src="logo-goose.svg" width="48" height="48" alt="">Goose</li>
+      <li><img src="logo-cursor.svg" width="48" height="48" alt="">Cursor</li>
+      <li><img src="logo-qwen.svg" width="48" height="48" alt="">Qwen Code</li>
+      <li><img src="logo-kimi.svg" width="48" height="48" alt="">Kimi</li>
+      <li><img src="logo-mistral.svg" width="48" height="48" alt="">Mistral Vibe</li>
+      <li><img src="logo-cline.svg" width="48" height="48" alt="">Cline</li>
+      <li><img src="logo-junie.svg" width="48" height="48" alt="">Junie</li>
+      <li><img src="logo-openhands.svg" width="48" height="48" alt="">OpenHands</li>
+      <li><img src="logo-kiro.svg" width="48" height="48" alt="">Kiro</li>
+    </ul>
+  </div>
+  <p>Claude Code, Codex, Agy and Grok Build are built in. For any other agent that speaks <a href="https://agentclientprotocol.com/get-started/agents">ACP</a>, type the command that starts it.</p>
+  <p>Agents run on your Mac with your own account, so you need one installed and signed in. Most of them need Node.js too. They start with full access, and you can set each one to check with you first.</p>
+</section>
+
+<section class="files">
+  <h2>Always Markdown.<br>Always offline.</h2>
+  <p>Your notes are files in a folder on your Mac. Open them in any editor, back them up, grep them. You can write on a plane. Your agent needs the internet, and so does iCloud if you turn it on for your other Macs.</p>
+  <div class="pair">
+    <figure class="raw"><figcaption>~/mindmirror/Saaremaa by car.md</figcaption><pre id="raw"></pre></figure>
+    <div class="shown"><img src="note.png" width="1240" height="1240" loading="lazy" alt="The same note open in mindmirror, with its headings, checklist, numbered list and quote drawn."></div>
+  </div>
+</section>
+
+<div class="end" aria-hidden="true"><span>mindmirror</span></div>
+</div>
+
+<section class="last">
+  <div class="echo" aria-hidden="true"><span>mindmirror</span></div>
+  <p class="btn soon">Mac download coming soon</p>
+  <p>You need a Mac with Apple silicon (M1 or later) and macOS 13 or later. It’s an early version, so expect a few rough edges.</p>
+  <footer>Made by mindmirror contributors. <button type="button" id="recount" hidden>Cookies</button></footer>
+</section>
+</main>
+
+<div class="count" id="count" role="region" aria-label="Cookies" hidden>
+  <p>Can this page count your visit? It uses Google Analytics cookies.</p>
+  <button type="button" id="count-yes">Yes</button><button type="button" id="count-no">No</button>
+</div>
+
+<script type="module" src="page.js"></script>
+</body>
+</html>
