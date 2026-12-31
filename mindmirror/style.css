@@ -128,17 +128,6 @@ kbd{font:inherit;font-size:.86em;font-weight:500;color:#f5f5f7;border:1px solid 
 footer{margin-top:90px;font-size:15px;color:var(--dim)}
 .flag{height:.82em;width:auto;margin:0 .12em;vertical-align:-.06em;border-radius:2px;outline:1px solid #cfcfd6}
 
-footer button{all:unset;cursor:pointer;text-decoration:underline;margin-left:.6em}
-footer button[hidden]{display:none}
-footer button:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:8px}
-
-.count{position:fixed;left:20px;bottom:20px;z-index:5;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 40px);padding:10px 10px 10px 20px;border-radius:18px;background:#1d1d1f;color:#f5f5f7;font-size:15px;line-height:1.35;box-shadow:0 0 0 1px #45454d}
-.count[hidden]{display:none}
-.count p{margin-right:8px}
-.count button{all:unset;cursor:pointer;padding:9px 16px;border-radius:99px;background:#3a3a40;font-weight:600}
-.count button:hover{background:#55555e}
-.count button:focus-visible{outline:3px solid #7ea6ff;outline-offset:2px}
-
 @media(max-width:700px){
   :root{--ratio:.8125;--w:min(440px,calc(100vw - 40px));--lx:.038;--ly:.0385;--lg:.0154;--ld:.0231}
   .top{--mark:19.6vw;padding-top:62px}
@@ -158,8 +147,5 @@ footer button:focus-visible{outline:3px solid var(--blue);outline-offset:4px;bor
   .choices button{padding:17px 16px;font-size:17px}
   .ticks{grid-template-columns:1fr;gap:0}.ticks button{padding:8px 0;font-size:17px}
   .time div{grid-template-columns:50px 1fr}.time div::before{left:59px}.time div:not(:last-child)::after{left:63px}
-  .count{left:12px;right:12px;bottom:12px;max-width:none;padding-left:16px}
-  .count p{flex:1}
-  body:has(.count:not([hidden])) .last{padding-bottom:130px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.caret{animation:none}.btn,.menu,.made,.made.open{transition:none}.belt{overflow-x:auto}.bars i,.time div,.ticks button{animation:none}}

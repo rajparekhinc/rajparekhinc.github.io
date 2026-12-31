@@ -267,41 +267,11 @@ new IntersectionObserver(([e]) => {
 
 $("raw").textContent = made.note;
 
-// ---- Counting visits. Nothing loads from Google and no cookie is set until someone says yes. ----
-const GA = "G-6NWLTHKP8R";
-if (GA) {
-  const ask = $("count"), again = $("recount");
-  const saved = () => { try { return localStorage.getItem("count"); } catch { return null; } };
-  const save = v => { try { localStorage.setItem("count", v); } catch {} };
-  const gtag = function () { (window.dataLayer = window.dataLayer || []).push(arguments); };
-  let on = false;
-  const start = () => {
-    window["ga-disable-" + GA] = false;
-    if (on) return;
-    on = true;
-    gtag("js", new Date());
-    gtag("config", GA, { allow_google_signals: false, allow_ad_personalization_signals: false });
-    const s = document.createElement("script");
-    s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA;
-    document.head.append(s);
-  };
-  const stop = () => {
-    window["ga-disable-" + GA] = true;
-    const parts = location.hostname.split(".");
-    for (const c of document.cookie.split("; ")) {
-      const name = c.split("=")[0];
-      if (!/^_ga/.test(name)) continue;
-      for (let i = 0; i < parts.length; i++) document.cookie = `${name}=; Max-Age=0; path=/; domain=${parts.slice(i).join(".")}`;
-      document.cookie = `${name}=; Max-Age=0; path=/`;
-    }
-  };
-  const choose = yes => { save(yes ? "yes" : "no"); ask.hidden = true; yes ? start() : stop(); };
-  $("count-yes").onclick = () => choose(true);
-  $("count-no").onclick = () => choose(false);
-  again.hidden = false;
-  again.onclick = () => { ask.hidden = false; $("count-yes").focus(); };
-  if (saved() === "yes") start(); else if (saved() !== "no") ask.hidden = false;
-  for (const a of document.querySelectorAll('a[href$=".dmg"]'))
-    a.addEventListener("click", () => { if (saved() === "yes") gtag("event", "download_click", { file_name: "mindmirror.dmg" }); });
+// ---- This page used to ask about Google Analytics. Clear what that left behind. ----
+try { localStorage.removeItem("count"); } catch {}
+for (const c of document.cookie.split("; ")) {
+  const name = c.split("=")[0], parts = location.hostname.split(".");
+  if (!name.startsWith("_ga")) continue;
+  document.cookie = `${name}=; Max-Age=0; path=/`;
+  for (let i = 0; i < parts.length; i++) document.cookie = `${name}=; Max-Age=0; path=/; domain=${parts.slice(i).join(".")}`;
 }
