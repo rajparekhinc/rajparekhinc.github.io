@@ -10,45 +10,48 @@
 <meta property="og:description" content="Plotto, a trip planner for iPhone, and mindmirror, a notes app for Mac.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rajparekhinc.com/">
-<meta property="og:image" content="https://rajparekhinc.com/home/share-plain.png">
+<meta property="og:image" content="https://rajparekhinc.com/home/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
+<link rel="icon" href="home/icon.svg" type="image/svg+xml">
 <style>
-:root{color-scheme:light dark;--bg:#fff;--ink:#111;--dim:#6b6b70;--line:#d9d9dd;--shade:rgba(0,0,0,.1)}
-@media(prefers-color-scheme:dark){:root{--bg:#0c0c0d;--ink:#f2f2f3;--dim:#98989f;--line:#38383d;--shade:transparent}}
+@font-face{font-family:Inter;src:url(mindmirror/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:#fff;--ink:#0b0b0b;--line:rgba(0,0,0,.12);--panel:#0b0b0b}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0b0b;--ink:#f4f4f5;--line:rgba(255,255,255,.18);--panel:#1b1b1d}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 clamp(19px,1.75vw,27px)/1.45 Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .film{display:block;filter:grayscale(1);width:100%;aspect-ratio:2;max-height:88vh;object-fit:cover;background:#090909 url(home/film.webp?2) center/cover}
-.page{margin:0 auto;max-width:1096px;padding:48px 48px 72px}
-h1{margin:0 0 72px;font-size:16px;font-weight:400;color:var(--dim)}
-main{display:grid;grid-template-columns:240px minmax(0,1fr);gap:0 88px}
-a{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:28px;color:inherit;text-decoration:none}
-a:focus-visible{outline:2px solid currentColor;outline-offset:8px;border-radius:4px}
-img{display:block}
-.shot{display:block;align-self:end;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 12px 40px var(--shade)}
-.shot img{width:100%;height:auto}
-.phone{border-radius:36px}
-.mac{position:relative;border-radius:10px}
-.mac i{position:absolute;top:3.7%;width:1.22%;aspect-ratio:1;border-radius:50%}
-.what{display:flex;align-items:center;gap:14px}
-.icon{flex:none;width:40px;height:40px;border-radius:9px}
-svg.icon{box-shadow:0 0 0 1px var(--line)}
-.what b{display:block;font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
-a:hover b{text-decoration-color:currentColor}
-.what small{font-size:inherit;color:var(--dim)}
+h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+section,footer{width:min(1280px,100% - 96px);margin:0 auto;padding-top:clamp(88px,11vw,176px)}
+h2{margin:0 0 .32em -.045em;font-size:clamp(64px,12.4vw,184px);font-weight:700;line-height:.95;letter-spacing:-.06em}
+p{margin:0 0 .9em;max-width:32em;letter-spacing:-.012em;text-wrap:pretty}
+kbd{font:inherit;white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;margin:1.7em 0 clamp(48px,5.5vw,84px)}
+a{color:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:.14em}
+a:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+.go{padding:.72em 1.25em;background:var(--ink);color:var(--bg);text-decoration:none;border-radius:99px;line-height:1.2}
+.go:hover{opacity:.82}
+.phones{display:flex;justify-content:center;gap:4.6%;height:min(62vw,794px);padding:5.2% 6% 0;overflow:hidden;background:var(--panel)}
+.phones img{display:block;width:26%;height:auto;align-self:flex-start;border-radius:12.5%/5.75%}
+.mac{position:relative;aspect-ratio:1.5;overflow:hidden;border-radius:1.05vw;box-shadow:0 0 0 1px var(--line),0 24px 90px rgba(0,0,0,.16);background:url(home/mindmirror-wide-day.webp) center/cover}
+.mac video{display:block;width:100%;height:100%;object-fit:cover}
+.mac i{position:absolute;left:2.05%;top:3.1%;width:1.25%;aspect-ratio:1;border-radius:50%;background:#ff5f57}
+.mac i+i{left:4.13%;background:#febc2e}.mac i+i+i{left:6.21%;background:#28c840}
+footer{padding-bottom:clamp(72px,8vw,128px);font-size:clamp(24px,3.6vw,54px);letter-spacing:-.035em}
+@media(prefers-color-scheme:dark){.mac{background-image:url(home/mindmirror-wide-night.webp)}}
 @media(max-width:760px){
   .film{aspect-ratio:4/5;background-image:url(home/film-phone.webp?2)}
-  .page{padding:28px 24px 56px}
-  h1{margin-bottom:40px}
-  main{display:block}
-  a{display:block}
-  a+a{margin-top:72px}
-  .phone{width:220px}
-  .what{margin-top:24px}
-  .mac i{width:1.8%}.mac i:nth-of-type(1){left:2.3%!important}.mac i:nth-of-type(2){left:5.25%!important}.mac i:nth-of-type(3){left:8.2%!important}
+  section,footer{width:calc(100% - 48px)}
+  .links{gap:16px 26px}
+  .phones{height:auto;margin:0 -24px;padding:44px 0 0;aspect-ratio:.78}
+  .phones img{display:none}
+  .phones img.main{display:block;width:72%}
+  .mac{aspect-ratio:.8125;border-radius:12px;background-image:url(home/mindmirror-narrow-day.webp)}
+  .mac i{left:3.8%;width:2.3%}.mac i+i{left:7.65%}.mac i+i+i{left:11.5%}
 }
+@media(max-width:760px) and (prefers-color-scheme:dark){.mac{background-image:url(home/mindmirror-narrow-night.webp)}}
 </style>
 </head>
 <body>
@@ -58,18 +61,37 @@ a:hover b{text-decoration-color:currentColor}
   <source media="(prefers-reduced-motion:no-preference)" src="home/film.webm?2" type='video/webm;codecs="av01.0.08M.08"'>
   <source media="(prefers-reduced-motion:no-preference)" src="home/film.mp4?2" type="video/mp4">
 </video>
-<div class="page">
-<h1>Raj Parekh Inc.</h1>
 <main>
-  <a href="https://getplotto.app">
-    <picture class="shot phone"><source media="(prefers-color-scheme:dark)" srcset="home/plotto-night.webp"><img src="home/plotto-day.webp" width="660" height="1434" alt="Plotto showing a day in Kyoto on a map, with the stops listed below"></picture>
-    <span class="what"><img class="icon" src="home/plotto-icon.webp" width="40" height="40" alt=""><span><b>Plotto</b><small>Trip planner for iPhone</small></span></span>
-  </a>
-  <a href="/mindmirror/">
-    <span class="shot mac"><picture><source media="(max-width:760px) and (prefers-color-scheme:dark)" srcset="home/mindmirror-small-night.webp" width="1014" height="795"><source media="(max-width:760px)" srcset="home/mindmirror-small-day.webp" width="1014" height="795"><source media="(prefers-color-scheme:dark)" srcset="home/mindmirror-night.webp"><img src="home/mindmirror-day.webp" width="1600" height="848" alt="mindmirror with a note open, and a coin to flip inside the note"></picture><i style="left:1.55%;background:#ff5f57"></i><i style="left:3.55%;background:#febc2e"></i><i style="left:5.55%;background:#28c840"></i></span>
-    <span class="what"><svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#fff" d="M0 0h64v32H0z"/><path fill="#000" d="M0 32h64v32H0z"/><path fill="#3b6fe0" d="M28 12h8v20h-8z"/><path fill="#7ea6ff" d="M28 32h8v20h-8z"/></svg><span><b>mindmirror</b><small>Notes app for Mac</small></span></span>
-  </a>
+<h1>Raj Parekh Inc.</h1>
+
+<section>
+  <h2>Plotto</h2>
+  <p>Plotto is a trip planner for iPhone. You plan the trip in a chat with ChatGPT, Claude, Gemini, Grok or Muse: where to stay, what to see, how to get between cities and what to book ahead. The assistant saves it all to Plotto.</p>
+  <p>On the trip, the app shows each day on a map, with your stops in order and what’s up next. One tap opens directions in Apple Maps or Google Maps. Trips you’ve opened work offline, and you can share one with the people you’re going with. It’s free, with no ads.</p>
+  <div class="links"><a class="go" href="https://apps.apple.com/app/id6844098808">App Store</a><a href="https://getplotto.app">getplotto.app</a></div>
+  <div class="phones">
+    <img src="home/plotto-trips.webp" width="780" height="1695" loading="lazy" alt="Plotto’s list of upcoming trips: Lisbon, Kyoto and Osaka, and the Highlands">
+    <img class="main" src="home/plotto-day.webp?2" width="780" height="1695" loading="lazy" alt="A day in Kyoto on a map, with the day’s stops listed below it">
+    <img src="home/plotto-stop.webp" width="780" height="1695" loading="lazy" alt="One stop, a tea ceremony, with directions, booking details and a Mark done button">
+  </div>
+</section>
+
+<section>
+  <h2>mindmirror</h2>
+  <p>mindmirror is a notes app for Mac that works with the AI agent you already use, like Claude Code or Codex. Write a question on any line, press <kbd>⌘ return</kbd>, and the answer lands under it. Keep it or bin it, then carry on typing.</p>
+  <p>Agents can make things in a note too. Ask for a tea timer, a chart or a small game and you can use it right there. Every note is a Markdown file in a folder on your Mac, so it opens in any editor. It’s MIT licensed, and it needs a Mac with Apple silicon.</p>
+  <div class="links"><a class="go" href="https://github.com/rajparekhinc/mindmirror-app/releases/latest/download/mindmirror.dmg">Download for Mac</a><a href="/mindmirror/">mindmirror homepage</a></div>
+  <div class="mac">
+    <video autoplay muted loop playsinline disablepictureinpicture aria-label="mindmirror, recorded. Someone types “Which weekend in January has no moon?” in a note, and an answer appears under it with a drawing of the moon on every night of the month.">
+      <source media="(prefers-reduced-motion:no-preference) and (max-width:760px) and (prefers-color-scheme:dark)" src="home/mindmirror-narrow-night.mp4" type="video/mp4">
+      <source media="(prefers-reduced-motion:no-preference) and (max-width:760px)" src="home/mindmirror-narrow-day.mp4" type="video/mp4">
+      <source media="(prefers-reduced-motion:no-preference) and (prefers-color-scheme:dark)" src="home/mindmirror-wide-night.mp4" type="video/mp4">
+      <source media="(prefers-reduced-motion:no-preference)" src="home/mindmirror-wide-day.mp4" type="video/mp4">
+    </video>
+    <i></i><i></i><i></i>
+  </div>
+</section>
 </main>
-</div>
+<footer>Made by <a href="https://raj.parekhs.co">raj.parekhs.co</a></footer>
 </body>
 </html>
