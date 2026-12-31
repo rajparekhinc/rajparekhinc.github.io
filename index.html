@@ -19,7 +19,9 @@
 @media(prefers-color-scheme:dark){:root{--bg:#0c0c0d;--ink:#f2f2f3;--dim:#98989f;--line:#38383d;--shade:transparent}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0 auto;max-width:1096px;padding:48px 48px 72px;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.film{display:block;width:100%;aspect-ratio:2;max-height:88vh;object-fit:cover;background:#090909 url(home/film.webp) center/cover}
+.page{margin:0 auto;max-width:1096px;padding:48px 48px 72px}
 h1{margin:0 0 72px;font-size:16px;font-weight:400;color:var(--dim)}
 main{display:grid;grid-template-columns:240px minmax(0,1fr);gap:0 88px}
 a{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:28px;color:inherit;text-decoration:none}
@@ -37,7 +39,8 @@ svg.icon{box-shadow:0 0 0 1px var(--line)}
 a:hover b{text-decoration-color:currentColor}
 .what small{font-size:inherit;color:var(--dim)}
 @media(max-width:760px){
-  body{padding:28px 24px 56px}
+  .film{aspect-ratio:4/5;background-image:url(home/film-phone.webp)}
+  .page{padding:28px 24px 56px}
   h1{margin-bottom:40px}
   main{display:block}
   a{display:block}
@@ -49,6 +52,13 @@ a:hover b{text-decoration-color:currentColor}
 </style>
 </head>
 <body>
+<video class="film" autoplay muted loop playsinline disablepictureinpicture aria-label="A hand-drawn film. A street at night, one lit window, and someone at a desk writing. The full stop they write opens into a night sky over the same city.">
+  <source media="(prefers-reduced-motion:no-preference) and (max-width:760px)" src="home/film-phone.webm" type='video/webm;codecs="av01.0.08M.08"'>
+  <source media="(prefers-reduced-motion:no-preference) and (max-width:760px)" src="home/film-phone.mp4" type="video/mp4">
+  <source media="(prefers-reduced-motion:no-preference)" src="home/film.webm" type='video/webm;codecs="av01.0.08M.08"'>
+  <source media="(prefers-reduced-motion:no-preference)" src="home/film.mp4" type="video/mp4">
+</video>
+<div class="page">
 <h1>Raj Parekh Inc.</h1>
 <main>
   <a href="https://getplotto.app">
@@ -60,5 +70,6 @@ a:hover b{text-decoration-color:currentColor}
     <span class="what"><svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#fff" d="M0 0h64v32H0z"/><path fill="#000" d="M0 32h64v32H0z"/><path fill="#3b6fe0" d="M28 12h8v20h-8z"/><path fill="#7ea6ff" d="M28 32h8v20h-8z"/></svg><span><b>mindmirror</b><small>Notes app for Mac</small></span></span>
   </a>
 </main>
+</div>
 </body>
 </html>
