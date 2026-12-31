@@ -6,8 +6,8 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const video = $("demo"), narrow = matchMedia("(max-width: 700px)");
 function pick() {
   const v = narrow.matches ? "narrow" : "wide";
-  video.poster = `demo-${v}.jpg`;
-  video.src = `demo-${v}.mp4`;
+  video.poster = `demo-${v}.jpg?2`;
+  video.src = `demo-${v}.mp4?2`;
   if (calm.matches) video.addEventListener("loadeddata", () => (video.currentTime = 9), { once: true });
   else video.play().catch(() => {});
 }
